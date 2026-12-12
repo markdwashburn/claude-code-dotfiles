@@ -44,6 +44,9 @@ chezmoi apply
 python3 -I ~/notes/tools/check-path-guards     # "path guards OK"
 ```
 
+On a new machine it reports `~/.config/gh` and `~/.config/git` as STALE until gh and git
+have been set up; that's expected.
+
 Then install the plugins named in your `enabledPlugins` with `/plugin`, and run the smoke test
 from the `config-maintenance` skill in a new session.
 

@@ -60,7 +60,9 @@ projects and exceptions, and wins where the two differ.
    decided about it. Then `chezmoi diff` (public), and with `-c` the private repo's config
    for the private one. Explain it; ask with AskUserQuestion, one decision per question,
    recommended option first, each question self-contained.
-3. The user applies with `!` lines: private repo first, then public. chezmoi asks before
+3. Before applying, `chezmoi status` for both repos: settle drift (below) and deleted memory
+   (step 6) first, since under `!` either stops the whole apply, not just that file.
+   The user applies with `!` lines: private repo first, then public. chezmoi asks before
    overwriting a file changed outside it: that is drift (below), not a reason to `--force`.
    Under `!` it can't ask and stops ("could not open a new TTY"). Once `chezmoi diff` shows
    only the reviewed change for that file, apply it alone with `apply --force <file>`.
