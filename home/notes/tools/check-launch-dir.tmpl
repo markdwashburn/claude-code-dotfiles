@@ -1,0 +1,17 @@
+#!/usr/bin/python3 -I
+"""SessionStart hook: warn when a session starts outside {{ join " and " .launchRoots }}. Read-only; always exits 0."""
+import json, os, sys
+roots = [os.path.realpath(os.path.expanduser(p)) for p in [{{ range $i, $r := .launchRoots }}{{ if $i }}, {{ end }}{{ quote $r }}{{ end }}]]
+try:
+    cwd = json.load(sys.stdin).get("cwd") or os.getcwd()
+except Exception:
+    cwd = os.getcwd()
+real = os.path.realpath(cwd)
+if not any(real == r or real.startswith(r + os.sep) for r in roots):
+    msg = (f"WARNING: this session started in {cwd}, outside {{ join " and " .launchRoots }}, "
+           f"so the sandbox can write anywhere under {real}. Quit (/exit) and relaunch from "
+           f"one of those folders unless you meant this.")
+    print(json.dumps({"systemMessage": msg,
+                      "hookSpecificOutput": {"hookEventName": "SessionStart",
+                          "additionalContext": msg + " Tell the user this before doing anything else."}}))
+sys.exit(0)

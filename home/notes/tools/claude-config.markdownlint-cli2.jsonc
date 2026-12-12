@@ -1,0 +1,12 @@
+// markdownlint-cli2 config for the config lint (cleanup review).
+// Off: rules that only flag style in files that Claude, not people, reads.
+{
+  "config": {
+    "MD013": false, // line length
+    "MD022": false, // blank lines around headings
+    "MD032": false, // blank lines around lists
+    "MD033": false, // inline HTML (placeholders like <Name>)
+    "MD034": false, // bare URLs (doc links on purpose)
+    "MD041": false  // first line heading (memory and rules start with frontmatter)
+  }
+}

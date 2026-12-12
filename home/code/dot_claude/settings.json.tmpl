@@ -1,0 +1,12 @@
+{{- /* ~/code project settings: git guards for every repo in the data file's guards.repos. */ -}}
+{
+  "sandbox": {
+    "filesystem": {
+      "denyWrite": [
+{{- $sep := "" }}{{ range .guards.repos }}{{ $sep }}
+        {{ toJson (printf "%s/.git/hooks" .) }},
+        {{ toJson (printf "%s/.git/config" .) }}{{ $sep = "," }}{{ end }}
+      ]
+    }
+  }
+}

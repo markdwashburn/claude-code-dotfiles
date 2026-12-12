@@ -1,0 +1,11 @@
+# Personal-terms check for the public dotfiles repo. Never copy into the public repo.
+# Run: gitleaks detect --no-git --source ~/code/claude-code-dotfiles --config <this file>
+title = "dotfiles personal terms"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "personal-terms"
+description = "Names, projects, accounts and paths specific to this user"
+regex = '''(?i)(jane doe|\bjdoe\b|/home/jdoe\b|-home-jdoe|acme|example\.org)'''

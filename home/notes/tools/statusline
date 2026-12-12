@@ -1,0 +1,25 @@
+#!/usr/bin/python3 -I
+"""Claude Code status line: remaining 5-hour and weekly limits, and session time. Read-only."""
+import json, sys, time
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    d = {}
+rl = d.get("rate_limits") or {}
+
+def window(key, label, fmt):
+    w = rl.get(key) or {}
+    used = w.get("used_percentage")
+    if used is None:
+        return f"{label} left: –"
+    s = f"{label} left: {max(0, 100 - round(used))}%"
+    try:
+        s += " (resets " + time.strftime(fmt, time.localtime(int(w["resets_at"]))) + ")"
+    except (KeyError, TypeError, ValueError):
+        pass
+    return s
+
+m = int(((d.get("cost") or {}).get("total_duration_ms") or 0) // 60000)
+print(" · ".join([window("five_hour", "5h", "%-I:%M%p"),
+                  window("seven_day", "week", "%a %-I%p"),
+                  f"session: {m // 60}h {m % 60:02d}m"]))

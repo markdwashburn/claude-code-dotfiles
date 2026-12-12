@@ -1,0 +1,73 @@
+#!/usr/bin/python3 -I
+"""Report stale, missing or broken path entries in Claude settings. Read-only.
+  check-path-guards          print problems (or "path guards OK"); exit 1 if any
+  check-path-guards --hook   SessionStart mode: print only if problems; always exit 0"""
+import json, os, re, sys
+H = os.path.expanduser("~")
+X = lambda p: os.path.join(H, p[2:]) if p.startswith("~/") else p
+FILES = [f"{H}/.claude/settings.json", f"{H}/code/.claude/settings.json"]
+GUARDS = (".git/hooks", ".git/config", ".claude")
+hook = "--hook" in sys.argv
+problems = []
+
+def is_session(d):
+    """True if Claude Code has a project folder for sessions started in d."""
+    return os.path.isdir(f"{H}/.claude/projects/" + re.sub(r"[^A-Za-z0-9]", "-", d))
+
+def load(f):
+    try: return json.load(open(f))
+    except FileNotFoundError: return {}
+
+entries = {f: load(f).get("sandbox", {}).get("filesystem", {}).get("denyWrite", []) for f in FILES}
+for f, lst in entries.items():
+    for e in lst:
+        p = X(e)
+        repo = next((p[: -len(g) - 1] for g in GUARDS if p.endswith("/" + g)), None)
+        if repo and repo.startswith(f"{H}/code/"):
+            # A .claude entry for a session folder that isn't a repo stays live while it has sessions.
+            if not os.path.isdir(f"{repo}/.git") and not (e.endswith("/.claude") and is_session(repo)):
+                problems.append(f"STALE   {e}  (no longer a repo or session folder)  in {f}")
+        elif not os.path.exists(p):
+            problems.append(f"STALE   {e}  (path gone)  in {f}")
+
+code_entries = {X(e) for e in entries[FILES[1]]}
+user_entries = {X(e) for e in entries[FILES[0]]}
+for root, dirs, _ in os.walk(f"{H}/code"):
+    dirs[:] = [d for d in dirs if d not in ("node_modules", "vendor", ".git")]
+    if os.path.isdir(f"{root}/.git") and root != f"{H}/code":
+        for g in GUARDS:
+            # .claude guards live in user settings (they load in every session); git guards in ~/code's.
+            want, f = (user_entries, FILES[0]) if g == ".claude" else (code_entries, FILES[1])
+            if f"{root}/{g}" not in want:
+                problems.append(f"MISSING ~/{os.path.relpath(root, H)}/{g}  in {f}")
+    # A session folder that isn't a repo still loads its own .claude settings, so guard that too.
+    # (~/code's own .claude is protected by Claude Code itself.)
+    elif root != f"{H}/code" and is_session(root) and f"{root}/.claude" not in user_entries:
+        problems.append(f"MISSING ~/{os.path.relpath(root, H)}/.claude  (session folder)  in {FILES[0]}")
+    if root.count("/") - H.count("/") >= 4: dirs[:] = []
+
+for c in load(FILES[0]).get("sandbox", {}).get("excludedCommands", []):
+    prog = c.split()[0]
+    if prog.startswith("/") and not os.access(prog, os.X_OK):
+        problems.append(f"BROKEN  excludedCommands {c!r}: {prog} missing")
+        continue
+    # An excluded command runs outside the sandbox: if it pins its interpreter with a NODE_BIN= line,
+    # that interpreter's folder must be write-protected too.
+    try:
+        m = re.search(r"^NODE_BIN=(\S+)", open(prog, errors="replace").read(), re.M)
+    except OSError:
+        m = None
+    if m:
+        node = os.path.dirname(m.group(1))
+        if not os.path.isdir(node):
+            problems.append(f"BROKEN  {prog}: NODE_BIN folder missing: {node}")
+        elif not any(X(e) == node for e in entries[FILES[0]]):
+            problems.append(f"BROKEN  {prog} uses {node}, not in user denyWrite")
+
+if hook:
+    if problems:
+        print("Claude config check found problems with path guards:\n" + "\n".join(problems)
+              + "\nTell the user, and propose the fixes (each with approval).")
+    sys.exit(0)
+print("\n".join(problems) or "path guards OK")
+sys.exit(1 if problems else 0)

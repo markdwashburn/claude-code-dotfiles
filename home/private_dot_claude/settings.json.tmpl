@@ -1,0 +1,88 @@
+{{- /* User settings. Personal lists come from the data file (~/.config/chezmoi/chezmoi.toml). */ -}}
+{{- $memSlug := printf "%s/code" .chezmoi.homeDir | replace "/" "-" -}}
+{
+  "permissions": {
+    "allow": [
+      "Read(~/code/**)",
+      "Read(~/.claude/projects/{{ $memSlug }}/memory/**)"
+    ],
+    "deny": [
+      "Edit(~/**/.env)",
+      "Edit(~/**/.env.*)",
+      "Edit(~/.ssh/**)",
+      "Read(~/**/.env)",
+      "Read(~/**/.env.*)"{{ range .permissions.extraDeny }},
+      {{ toJson . }}{{ end }}
+    ],
+    "ask": [
+      "Bash(git *push*)",
+      "Bash(git *pull*)",
+      "Bash(gh *)",
+      "Bash(git *clean*)",
+      "Bash(git *reset*)",
+      "Bash(git checkout*)",
+      "Bash(git * checkout*)",
+      "Bash(git *restore*)",
+      "Bash(git *branch *-D*)",
+      "Bash(git *stash drop*)",
+      "Bash(git *stash clear*)",
+      "Bash(rm *)",
+      "Bash(*mmdc*)",
+      "Edit(~/notes/tools/**)",
+      "Bash(find *-delete*)"{{ range .permissions.extraAsk }},
+      {{ toJson . }}{{ end }}
+    ],
+    "defaultMode": "plan",
+    "disableBypassPermissionsMode": "disable"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I {{ .chezmoi.homeDir }}/notes/tools/check-path-guards --hook"
+          },
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I {{ .chezmoi.homeDir }}/notes/tools/check-launch-dir"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+{{- $sep := "" }}{{ range $k, $v := .enabledPlugins }}{{ $sep }}
+    {{ toJson $k }}: {{ toJson $v }}{{ $sep = "," }}{{ end }}
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyWrite": [
+        "~/.config/gh",
+        "~/.config/git",
+        "~/notes/tools"{{ range .sandbox.extraDenyWrite }},
+        {{ toJson . }}{{ end }}{{ range .guards.repos }},
+        {{ toJson (printf "%s/.claude" .) }}{{ end }}{{ range .guards.sessionFolders }},
+        {{ toJson (printf "%s/.claude" .) }}{{ end }}{{ range .guards.otherFolders }},
+        {{ toJson (printf "%s/.claude" .) }}{{ end }}
+      ]
+    },
+    "excludedCommands": [
+{{- $sep = "" }}{{ range .sandbox.excludedCommands }}{{ $sep }}
+      {{ toJson . }}{{ $sep = "," }}{{ end }}
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "/usr/bin/python3 -I {{ .chezmoi.homeDir }}/notes/tools/statusline",
+    "refreshInterval": 60
+  },
+  "theme": "auto",
+  "skillOverrides": {
+{{- $sep = "" }}{{ range .nameOnlySkills }}{{ $sep }}
+    {{ toJson . }}: "name-only"{{ $sep = "," }}{{ end }}
+  }
+}

@@ -1,0 +1,32 @@
+# ~/code
+
+Claude-wide rules: `~/.claude/CLAUDE.md`. Official sources per tool: `~/.claude/rules/` (each
+loads when a matching file is read or edited) and `~/.claude/skills/`. Project-specific rules
+for this machine: `CLAUDE.local.md` beside this file (private).
+
+## Always-needed sources
+- GitHub, https://docs.github.com/
+  - GitHub Projects (planning and tracking work): best practices,
+    https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects
+  - GitHub repositories (settings, branch protection, README, security): best practices,
+    https://docs.github.com/en/repositories/creating-and-managing-repositories/best-practices-for-repositories
+
+## Docs for people
+- In docs meant for people (planning docs, checklists, wiki pages, PR and issue bodies,
+  READMEs), name PRs, issues and GitHub projects by title or a short summary, with the number
+  in parentheses: the "Q3 cleanup" project (#4); "Add login rate limit" (PR #12). Bare numbers
+  are fine in chat and memory.
+
+## GitHub work
+- Never do GitHub work (issues, pull requests, project fields, comments, settings) in a
+  browser. Do it through the CLI: write the `gh`/`git` commands (bodies in files, passed with
+  `--body-file`) and give them to me as `!` lines, which I approve by running them. The
+  sandbox rules in `~/.claude/CLAUDE.md` (no `gh` or `git push` in Bash; the hooks and config
+  check before a `!` line) still apply.
+- Commits pushed to GitHub use my noreply address as the author email:
+  `{{ .github.noreplyEmail }}`. GitHub blocks pushes that carry my personal
+  email (GH007). Set it with `git config user.email` in the repo if it isn't set there.
+- I push and pull over SSH (`git@github.com:<owner>/<repo>.git`); git has no HTTPS login.
+  Use SSH remotes for clones and new repos, with `gh` set to `git_protocol ssh`;
+  still check `git remote -v` before the first `git push` of a new repo, and switch an HTTPS
+  `origin` with `git remote set-url origin git@github.com:<owner>/<repo>.git`.

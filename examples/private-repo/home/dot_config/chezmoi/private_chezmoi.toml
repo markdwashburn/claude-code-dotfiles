@@ -1,0 +1,30 @@
+# Data for the public dotfiles repo's templates (every key is used; keep unused ones empty).
+sourceDir = "~/code/claude-code-dotfiles"
+
+[data]
+personalMd = true                      # add the @~/.claude/personal.md import
+launchRoots = ["~/code"]               # check-launch-dir warns outside these
+nameOnlySkills = []                    # skills to load name-only (skillOverrides)
+
+[data.github]
+noreplyEmail = "12345678+jdoe@users.noreply.github.com"
+
+[data.permissions]
+extraDeny = ["Edit(~/Sync/**)"]        # added to permissions.deny
+extraAsk = []                          # added to permissions.ask
+
+[data.sandbox]
+extraDenyWrite = []                    # more write-protected paths
+excludedCommands = []                  # commands run outside the sandbox (each needs an ask rule)
+
+[data.guards]
+# Each repo: .claude (user settings) + .git/hooks and .git/config (~/code settings).
+repos = ["~/code/acme/api", "~/code/acme/web", "~/code/claude-code-dotfiles", "~/code/claude-code-dotfiles-private"]
+# Session folders that aren't repos: .claude only.
+sessionFolders = ["~/code/acme"]
+# Session folders outside ~/code: .claude only.
+otherFolders = []
+
+[data.enabledPlugins]
+"claude-md-management@claude-plugins-official" = true
+"security-guidance@claude-plugins-official" = false

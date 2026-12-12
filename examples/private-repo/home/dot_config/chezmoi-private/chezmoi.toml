@@ -1,0 +1,2 @@
+# chezmoi config for this private repo: chezmoi -c ~/.config/chezmoi-private/chezmoi.toml apply
+sourceDir = "~/code/claude-code-dotfiles-private"
