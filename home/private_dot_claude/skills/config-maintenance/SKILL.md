@@ -68,7 +68,8 @@ projects and exceptions, and wins where the two differ.
    only the reviewed change for that file, apply it alone with `apply --force <file>`.
 4. Verify: `chezmoi verify` for both repos (exit 0), plus the check the change needs.
 5. Commit in the repo (a local branch commit needs no approval); pushes are the user's `!`
-   lines, and a public push only after "Publishing".
+   lines. Every config change that touches a repo ends with a push of that repo: the public
+   one after "Publishing", the private one together with a state snapshot (below).
 6. Memory files change only with Write and Edit; deleting one needs the user's `gio trash`
    line (`gio` doesn't take `--`: start paths that begin with `-` with `./`).
    Before a private apply, run `chezmoi status` with the private config: a memory file marked
@@ -87,8 +88,10 @@ review.
 
 ## State snapshot
 Memory and the config log change often, so the private repo copies them on a cadence, not on
-every change: at each cleanup review, before any push of the private repo, and when the user
-asks. Between snapshots, recent state exists only on this machine. With the private config:
+every change: at each cleanup review, with every private config push (step 5), and when the
+user asks. When no private config change needs pushing, memory and log changes wait for the
+next scheduled snapshot. Between snapshots, recent state exists only on this machine. With
+the private config:
 1. The user runs `chezmoi add --create` (it writes chezmoi's state, which the sandbox can't) on
    the memory files (`*.md`, not the folder: it can hold Claude Code's `.claude/` tracking
    folder) and the log files (paths in `local.md`). It copies edited files and adds new ones.

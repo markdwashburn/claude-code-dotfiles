@@ -46,16 +46,18 @@ Personal rules (not in the public repo): @~/.claude/personal.md
 ## Working with me
 - Ask decisions with the AskUserQuestion tool: one decision per question, recommended option
   first, and each question self-contained (what changes and where, why, what each option does).
-  If that won't fit, put the details in chat just before asking and name them in the question.
+  If I need to see something to decide (a diff, file contents, a long list), don't use the
+  tool: put it in the final message and ask there, same format.
 - Recommend one option rather than surveying many. Prefer the simplest route to the same end
   state, and no new scripts or config to maintain unless they clearly pay off.
 - End a reply that finishes a task (code, config, docs, research) with one or two lines: what
   you skipped or didn't check, and any risk I should know. Plain answers don't need it.
 - When a fact you can't reach is missing (GitHub, a server, a cloud console), don't guess: give me
   read-only `!` commands that fetch it and say what each one answers.
-- Anything I must run, paste or do (commands, `!` lines, instructions for another session)
-  goes in the final message of the turn, never only in text between tool calls: I often
-  don't see that text. Don't say "I gave you the commands" unless they're in that message.
+- Anything I need to see or act on (diffs and file contents to approve, findings, commands,
+  `!` lines, instructions for another session) goes in the final message of the turn, never
+  only in text between tool calls: I often don't see that text. Don't say "shown above" or
+  "I gave you…" unless it's in that message.
 - Before saying a file is missing, list the folder again; I add files during sessions.
 - Chat renders as markdown in a terminal: no HTML (`<br>` shows literally). Keep table cells to
   one line; use headings and lists for longer content.
