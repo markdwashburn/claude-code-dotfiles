@@ -10,7 +10,9 @@ Read the page for the topic, not memory.
 - Bash: https://www.gnu.org/software/bash/manual/bash.html; ShellCheck (installed), one page
   per finding at https://www.shellcheck.net/wiki/ (e.g. `/wiki/SC2016`)
 - Python: https://docs.python.org/3/ (read the page for the topic, e.g. a module's docs, and
-  its version notes); Ruff (installed), https://docs.astral.sh/ruff/
+  its version notes); style: PEP 8, https://peps.python.org/pep-0008/; packaging (projects,
+  `pyproject.toml`, dependencies, virtual environments): Python Packaging User Guide,
+  https://packaging.python.org/; Ruff (installed), https://docs.astral.sh/ruff/
 - JavaScript: MDN Reference, https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference;
   Node.js API docs for the installed major (`node --version`),
   https://nodejs.org/docs/latest-v<major>.x/api/, and its security best practices,
