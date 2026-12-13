@@ -15,4 +15,5 @@ Read the page for the topic, not memory.
 - Development: https://kotlinlang.org/docs/coding-conventions.html,
   https://developer.android.com/topic/architecture, https://developer.android.com/develop/ui/compose,
   https://docs.gradle.org/current/userguide/version_catalogs.html
-- Mobile app security: OWASP MAS (MASVS, MASTG), https://mas.owasp.org/
+- Mobile app security: OWASP MAS (MASVS, MASTG), https://mas.owasp.org/; Android's "Improve your
+  app's security", https://developer.android.com/privacy-and-security/security-best-practices

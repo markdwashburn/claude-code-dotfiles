@@ -13,3 +13,5 @@ Read the page for the topic, not memory.
 - Composer: https://getcomposer.org/doc/ (read the chapter for the topic; version constraints:
   https://getcomposer.org/doc/articles/versions.md)
 - PHPUnit: https://docs.phpunit.de/ (the manual for the version in the project's composer.json)
+- Style: PER Coding Style (PHP-FIG), https://www.php-fig.org/per/coding-style/
+- Practices overview: PHP The Right Way (community), https://phptherightway.com/
