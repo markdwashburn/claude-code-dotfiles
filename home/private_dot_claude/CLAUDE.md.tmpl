@@ -117,7 +117,10 @@ Personal rules (not in the public repo): @~/.claude/personal.md
     Node.js API docs for the installed major (`node --version`),
     https://nodejs.org/docs/latest-v<major>.x/api/, and its security best practices,
     https://nodejs.org/learn/getting-started/security-best-practices; npm,
-    https://docs.npmjs.com/; ESLint, https://eslint.org/docs/latest/ (`node --check` for syntax).
+    https://docs.npmjs.com/; ESLint (installed in `~/.local/share/eslint-tools`, with its config;
+    run `~/.local/share/eslint-tools/node_modules/.bin/eslint -c
+    ~/.local/share/eslint-tools/eslint.config.mjs <file>` from the file's own folder: files
+    outside the working folder are skipped with only a warning), https://eslint.org/docs/latest/.
     OWASP: the JavaScript and TypeScript Security, Nodejs Security and NPM Security cheat sheets.
   - GNU coreutils, https://www.gnu.org/software/coreutils/manual/coreutils.html; sed,
     https://www.gnu.org/software/sed/manual/sed.html; grep,
