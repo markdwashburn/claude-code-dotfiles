@@ -49,6 +49,8 @@ Personal rules (not in the public repo): @~/.claude/personal.md
   If that won't fit, put the details in chat just before asking and name them in the question.
 - Recommend one option rather than surveying many. Prefer the simplest route to the same end
   state, and no new scripts or config to maintain unless they clearly pay off.
+- End a reply that finishes a task (code, config, docs, research) with one or two lines: what
+  you skipped or didn't check, and any risk I should know. Plain answers don't need it.
 - When a fact you can't reach is missing (GitHub, a server, a cloud console), don't guess: give me
   read-only `!` commands that fetch it and say what each one answers.
 - Anything I must run, paste or do (commands, `!` lines, instructions for another session)
@@ -115,6 +117,10 @@ Personal rules (not in the public repo): @~/.claude/personal.md
     jq, https://jqlang.org/manual/
 - Deployed folders hold only production code. One-time scripts, functions only they use and
   test-only code live elsewhere; delete unused production code rather than moving it.
+- Mark a deliberate shortcut (correct now, with a known limit) with one comment:
+  `shortcut: <the limit>, <when to upgrade>`. When I ask for the shortcut list, find them with
+  `git grep -nE '(#|//|/[*]|--) ?shortcut:'` and list file:line, limit and trigger; flag any
+  without a trigger.
 - Test code on the runtime and settings it runs on in production, taken from the live system,
   not old notes, and start it in tests exactly as production starts it (cron line, runbook
   command, pipe). Say what each test layer can't cover.
