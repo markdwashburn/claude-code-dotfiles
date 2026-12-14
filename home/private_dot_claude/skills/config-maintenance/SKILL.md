@@ -114,6 +114,9 @@ in `local.md`).
 - Log: at each cleanup review, move the full text of steps logged before the previous review
   to the log archive under a dated heading, verbatim, and leave one pointer line in the log.
   First make sure their lessons that still apply are in this skill or "Current state".
+  Lose nothing: take a state snapshot first, so git holds the log as it was, and copy the log
+  to `$TMPDIR`. After the move, `comm -23 <(sort -u <copy>) <(sort -u <log> <archive>)` must
+  print nothing (every old line is still in the log or the archive).
 - Where things go when saved: global CLAUDE.md › Claude config (rule, not memory; dates on state).
 
 ## Cleanup review
