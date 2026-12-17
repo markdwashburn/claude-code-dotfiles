@@ -80,6 +80,8 @@ Personal rules (not in the public repo): @~/.claude/personal.md
   claude.ai session URL in PR or issue bodies, comments or docs. Saying Claude helped is
   fine (a `Co-Authored-By: Claude` trailer, or a line such as "Developed with help from
   Claude Code"). This overrides attribution guidance from Claude Code itself.
+  Edited PR and issue text keeps its old revisions in a public edit history: check
+  before posting; if a link slips through, delete the old revision too.
 
 ## Sandbox
 - Memory files (`~/.claude/projects/*/memory/`): change them only with the Write and Edit tools.
@@ -117,6 +119,11 @@ Personal rules (not in the public repo): @~/.claude/personal.md
   in `~/.claude/skills/`. If none settles it, say it's an assumption and ask.
 - These practices apply to every piece of code you write, including the Bash and Python you run
   to do a task (one-liners, scratchpad scripts), not only code that goes into a repo.
+- Before pinning a version (image, package, action), read its releases or tags page
+  for the current version and its date; don't pin from memory.
+- When a rule or skill names a linter for the files you change, run it (in Docker if
+  it isn't installed) before handing the change over. A chain of checks must stop at
+  the first failure: in a shell loop use `|| exit 1` inside `( … )`, not `break`.
 - Security: check any code for it, whatever the language, against the OWASP Cheat Sheet
   Series, https://cheatsheetseries.owasp.org/ (read the cheat sheet for the topic, e.g.
   Database Security).
