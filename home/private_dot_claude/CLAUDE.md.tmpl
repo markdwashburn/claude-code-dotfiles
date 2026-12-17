@@ -93,6 +93,9 @@ Personal rules (not in the public repo): @~/.claude/personal.md
   run its `git push` and `gh auth status` checks exactly as written there, once each.
 - Docker: the sandbox can't reach the Docker socket. Give me every docker command as a `!` line,
   with what it does and what it contacts.
+- Commits are signed (SSH), and the sandbox can't reach my key: don't run `git commit`.
+  Stage the changes and write the message to a file in the scratchpad; my `!` line
+  commits with `git commit -F <file>` and pushes.
 
 ## Tool calls
 - Before the first call to an MCP tool I haven't used in this session, read its schema first
