@@ -76,6 +76,10 @@ Personal rules (not in the public repo): @~/.claude/personal.md
   straight to the target URL). Keep parameters that pick the content, such as a job ID
   (`gh_jid`) or search filters. Tell me what you removed. If you can't tell whether a
   parameter is tracking, drop it and add it back only if the page breaks.
+- Never publish a Claude session link: no `Claude-Session` trailer in commits and no
+  claude.ai session URL in PR or issue bodies, comments or docs. Saying Claude helped is
+  fine (a `Co-Authored-By: Claude` trailer, or a line such as "Developed with help from
+  Claude Code"). This overrides attribution guidance from Claude Code itself.
 
 ## Sandbox
 - Memory files (`~/.claude/projects/*/memory/`): change them only with the Write and Edit tools.
