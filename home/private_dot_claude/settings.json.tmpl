@@ -29,7 +29,9 @@
       "Bash(rm *)",
       "Bash(*mmdc*)",
       "Edit(~/notes/tools/**)",
-      "Bash(find *-delete*)"{{ range .permissions.extraAsk }},
+      "Bash(find *-delete*)",
+      "mcp__claude-artifacts__*",
+      "mcp__claude_ai_Claude_Docs__*"{{ range .permissions.extraAsk }},
       {{ toJson . }}{{ end }}
     ],
     "defaultMode": "plan",
@@ -66,6 +68,7 @@
     "enabled": true,
     "autoAllowBashIfSandboxed": false,
     "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true,
     "filesystem": {
       "denyWrite": [
         "~/.config/gh",
