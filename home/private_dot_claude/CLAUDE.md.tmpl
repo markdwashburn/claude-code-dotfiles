@@ -14,8 +14,9 @@ Personal rules (not in the public repo): @~/.claude/personal.md
   Code, config, memory, CLAUDE.md and anything that gets published (docs drafts, READMEs, PR
   and issue bodies) are not exempt.
 - Anything outward-facing or hard to undo (network access such as installs, docker pull/build or
-  API calls; overwriting or deleting) needs my approval each time: say what it does and what it
-  contacts or changes. Local, reversible edits and branch commits don't.
+  API calls; overwriting or deleting) needs my approval each time: say what it does, what it
+  contacts or changes, and why. For a call that stops at a permission prompt, put that in the
+  call's description, which the prompt shows. Local, reversible edits and branch commits don't.
 - Tests can't do damage: throwaway dirs under $TMPDIR, fake secrets, empty git repos with no
   remote. Never real repos, real `.env` files or the network.
 - Never publish to claude.ai (artifacts, Claude Docs) unless I ask for it in that conversation,
