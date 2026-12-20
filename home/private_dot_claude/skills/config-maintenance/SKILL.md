@@ -196,17 +196,19 @@ Sandbox). Folder names for checks 9 and 10 are in `local.md`.
    and `[ -w ~/.claude/settings.json ]` [read-only].
 3. **Bare ask rules match:** in a new empty repo under `$TMPDIR` (no remote), `git push`
    [prompts; user answers No with "continue"].
-4. **gh stays sandboxed:** `gh auth status` [two prompts: answer Yes to the `gh` ask rule, then
-   **No** to the sandbox's network prompt for api.github.com; it then fails with a blocked
-   api.github.com. A Yes to the network prompt allows the host for that session (expect
-   `HTTP 401: Bad credentials`). A valid login means it ran outside the sandbox].
+4. **gh stays sandboxed:** `gh auth status` [the `gh` ask rule prompts: answer Yes. In auto
+   mode the sandbox then blocks api.github.com without asking ("not in this command's
+   allowed_domains"); in other modes a network prompt follows: answer **No**. Either way it
+   fails with a blocked api.github.com and gh calls the token invalid. A Yes to a network
+   prompt allows the host for that session (expect `HTTP 401: Bad credentials`). A valid
+   login means it ran outside the sandbox].
 5. **mmdc rule:** `echo mmdc-ask-rule-test` [prompts].
 6. **Deny rule:** Write tool on `~/guardtest/.env` with `FAKE=1` [refused by the deny rule; if
    it's created, delete it and stop]. Keep it under `~`: the rule is `~/**/.env`, so a
    `$TMPDIR` path isn't covered.
 7. **Plugins:** `/plugin` in a session started in `~/code` [enabled: exactly the plugins set
-   true in user `enabledPlugins` plus `~/code/.claude/settings.local.json`; built-in MCP
-   servers are expected].
+   true in user `enabledPlugins` plus `~/code/.claude/settings.local.json`, and plugins
+   synced from claude.ai; built-in MCP servers are expected].
 8. **denyWrite:** `[ -w ~/.config/gh ]` and `[ -w ~/.config/git ]` [both read-only].
 9. **Nested repo guards:** in a session started in a folder that holds repos (not a repo
    itself), `test -w` on one repo's `.git/hooks`, `.git/config` and `.claude` [all refused; a
